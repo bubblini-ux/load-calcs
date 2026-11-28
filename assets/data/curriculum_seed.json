@@ -1,0 +1,629 @@
+{
+  "workflow_title": "NEC CI Workflow",
+  "nec_edition": "NEC 2023",
+  "progression": "Load Calculations -> Feeders -> Overcurrent Protection -> Grounding -> Final Design Validation",
+  "releases": [
+    {
+      "id": "release_1",
+      "stage": 1,
+      "title": "Release 1: Load Calculations Foundation",
+      "subtitle": "Connected vs. Demand Load & Service Sizing",
+      "prerequisites": [],
+      "learning_objectives": [
+        "Determine connected load.",
+        "Calculate demand load.",
+        "Apply NEC demand factors.",
+        "Size branch circuits.",
+        "Identify continuous vs. non-continuous loads."
+      ],
+      "deliverables": [
+        "Residential load calculation worksheet.",
+        "Commercial load calculation exercise.",
+        "NEC lookup activities."
+      ],
+      "modules": [
+        {
+          "code": "Core Topics",
+          "title": "Load Calculations Foundation",
+          "topics": [
+            {
+              "title": "1. Determine Connected Load",
+              "nec_ref": "NEC 220.12",
+              "subtopics": [
+                "General lighting VA per sq ft",
+                "Small appliance & laundry branch circuits (NEC 220.52)",
+                "Fixed appliance nameplate VA"
+              ]
+            },
+            {
+              "title": "2. Calculate Demand Load",
+              "nec_ref": "NEC 220.42",
+              "subtopics": [
+                "Connected vs. demand load distinction",
+                "Standard vs. optional residential methods"
+              ]
+            },
+            {
+              "title": "3. Apply NEC Demand Factors",
+              "nec_ref": "NEC Table 220.42",
+              "subtopics": [
+                "First 3,000 VA at 100%",
+                "3,001 to 120,000 VA at 35%",
+                "Remainder over 120,000 VA at 25%"
+              ]
+            },
+            {
+              "title": "4. Size Branch Circuits",
+              "nec_ref": "NEC 210.19",
+              "subtopics": [
+                "Minimum conductor ampacity",
+                "Overcurrent protection limits (NEC 240.4(D))"
+              ]
+            },
+            {
+              "title": "5. Continuous vs. Non-Continuous Loads",
+              "nec_ref": "NEC 215.2 / 230.42",
+              "subtopics": [
+                "3-hour continuous duty definition",
+                "125% continuous + 100% non-continuous sizing"
+              ]
+            }
+          ]
+        }
+      ],
+      "labs": [
+        {
+          "id": "load-calc",
+          "title": "Residential & Commercial Load Calculation Worksheet",
+          "type": "load_calc",
+          "nec_ref": "NEC Art. 220"
+        },
+        {
+          "id": "nec-lookup",
+          "title": "NEC Article 220 Demand Factor Lookup",
+          "type": "nec_lookup",
+          "nec_ref": "NEC Table 220.42"
+        }
+      ],
+      "lab_activities": [
+        "Residential & Commercial Load Calculation Worksheet",
+        "NEC Article 220 Demand Factor Lookup"
+      ],
+      "assessments": [
+        "Perform complete service load calculation.",
+        "Select service size from calculated demand."
+      ]
+    },
+    {
+      "id": "release_2",
+      "stage": 2,
+      "title": "Release 2: Feeders and Services",
+      "subtitle": "Ampacity, Voltage Drop & Raceways",
+      "prerequisites": [
+        "Release 1 Assessment"
+      ],
+      "learning_objectives": [
+        "Define feeder, service, and branch circuit.",
+        "Calculate feeder loads.",
+        "Apply demand factors to feeders.",
+        "Size feeder conductors.",
+        "Size conduit and raceways."
+      ],
+      "deliverables": [
+        "Commercial feeder sizing schedule.",
+        "Voltage drop verification worksheet.",
+        "EMT conduit fill table check."
+      ],
+      "modules": [
+        {
+          "code": "Core Topics",
+          "title": "Feeders and Services",
+          "topics": [
+            {
+              "title": "1. Feeder definitions and applications",
+              "nec_ref": "NEC Art. 100",
+              "subtopics": [
+                "Service conductors vs. feeders",
+                "Branch circuit demarcation"
+              ]
+            },
+            {
+              "title": "2. Feeder ampacity calculations",
+              "nec_ref": "NEC 215.2",
+              "subtopics": [
+                "125% continuous + 100% non-continuous",
+                "Terminal temperature limits (NEC 110.14(C))"
+              ]
+            },
+            {
+              "title": "3. Conductor sizing",
+              "nec_ref": "NEC Table 310.16",
+              "subtopics": [
+                "60°C, 75°C, and 90°C insulation columns",
+                "Cu vs. Al ampacity adjustments"
+              ]
+            },
+            {
+              "title": "4. Voltage drop considerations",
+              "nec_ref": "NEC 215.2(A)(1) Info Note 2",
+              "subtopics": [
+                "3% branch/feeder maximum recommendation",
+                "5% combined total voltage drop target"
+              ]
+            },
+            {
+              "title": "5. Service equipment relationships",
+              "nec_ref": "NEC Art. 230 / Annex C",
+              "subtopics": [
+                "Conduit and raceway sizing (Annex C)",
+                "Panelboard main lug vs. main breaker"
+              ]
+            }
+          ]
+        }
+      ],
+      "labs": [
+        {
+          "id": "feeder-sizing",
+          "title": "Size feeders for a commercial panel",
+          "type": "feeder",
+          "nec_ref": "NEC 215.2 / 310.16"
+        },
+        {
+          "id": "conductor-selection",
+          "title": "Conductor selection exercises",
+          "type": "feeder",
+          "nec_ref": "NEC Table 310.16"
+        },
+        {
+          "id": "voltage-drop",
+          "title": "Voltage drop calculations",
+          "type": "feeder",
+          "nec_ref": "NEC 215.2 Note 2"
+        }
+      ],
+      "lab_activities": [
+        "Size feeders for a commercial panel.",
+        "Conductor selection exercises.",
+        "Voltage drop calculations."
+      ],
+      "assessments": [
+        "Determine feeder conductor size from load data.",
+        "Create feeder schedules."
+      ]
+    },
+    {
+      "id": "release_3",
+      "stage": 3,
+      "title": "Release 3: Overcurrent Protection Devices",
+      "subtitle": "Module IX-A — Fuses, Breakers, AIC & Tap Rules",
+      "prerequisites": [
+        "Release 2 Assessment"
+      ],
+      "learning_objectives": [
+        "Understand the function, operation, application, and selection of overcurrent protective devices."
+      ],
+      "deliverables": [
+        "OCPD & AIC coordination worksheet.",
+        "10-Ft & 25-Ft tap rule compliance checklist."
+      ],
+      "modules": [
+        {
+          "code": "Module IX-A",
+          "title": "Overcurrent Protection Devices",
+          "topics": [
+            {
+              "title": "1. Purpose and Location of Devices",
+              "nec_ref": "NEC 240.4 / 240.21",
+              "subtopics": [
+                "Service protection",
+                "Feeder protection",
+                "Branch-circuit protection"
+              ]
+            },
+            {
+              "title": "2. Three Considerations for Electrical Components",
+              "nec_ref": "NEC 110.9 / 110.10",
+              "subtopics": [
+                "Voltage rating",
+                "Current rating",
+                "Interrupting rating"
+              ]
+            },
+            {
+              "title": "3. Interrupting Ratings",
+              "nec_ref": "NEC 110.9",
+              "subtopics": [
+                "AIC ratings",
+                "Available fault current"
+              ]
+            },
+            {
+              "title": "4. Short-Circuit Currents",
+              "nec_ref": "NEC 110.10 / 110.24",
+              "subtopics": [
+                "Fault current concepts",
+                "System fault analysis"
+              ]
+            },
+            {
+              "title": "5. Overload vs Overcurrent Situations",
+              "nec_ref": "NEC Art. 100",
+              "subtopics": [
+                "Definitions",
+                "Causes",
+                "Protective responses"
+              ]
+            },
+            {
+              "title": "6. 10-Foot and 25-Foot Tap Rules",
+              "nec_ref": "NEC 240.21(B)",
+              "subtopics": [
+                "NEC applications",
+                "Installation requirements"
+              ]
+            },
+            {
+              "title": "7. Fuses",
+              "nec_ref": "NEC 240.60 / 240.6(A)",
+              "subtopics": [
+                "Single Element",
+                "Fast acting protection",
+                "Time Delay",
+                "Motor starting applications",
+                "Effects of Heat",
+                "Ambient temperature",
+                "Derating"
+              ]
+            },
+            {
+              "title": "8. Circuit Breakers",
+              "nec_ref": "NEC 240.80 / 240.83",
+              "subtopics": [
+                "Molded case breakers",
+                "Air break breakers",
+                "Trip characteristics"
+              ]
+            },
+            {
+              "title": "9. Peak Let-Through Charts",
+              "nec_ref": "NEC 110.10",
+              "subtopics": [
+                "Reading manufacturer curves",
+                "Damage prevention concepts"
+              ]
+            },
+            {
+              "title": "10. Ground Fault Circuit Interrupters (GFCI)",
+              "nec_ref": "NEC 210.8",
+              "subtopics": [
+                "Function",
+                "Operation",
+                "Required locations"
+              ]
+            },
+            {
+              "title": "11. Surge Protection Devices (SPD)",
+              "nec_ref": "NEC Art. 242",
+              "subtopics": [
+                "Purpose",
+                "Application",
+                "Installation"
+              ]
+            },
+            {
+              "title": "12. Code-Compliant Device Selection",
+              "nec_ref": "NEC 240.4 / 240.6(A)",
+              "subtopics": [
+                "NEC requirements",
+                "Equipment protection"
+              ]
+            }
+          ]
+        }
+      ],
+      "labs": [
+        {
+          "id": "select-fuse-sizes",
+          "title": "Select fuse sizes",
+          "type": "ocpd",
+          "nec_ref": "NEC 240.6(A)"
+        },
+        {
+          "id": "select-breaker-ratings",
+          "title": "Select breaker ratings",
+          "type": "ocpd",
+          "nec_ref": "NEC 240.4 / 110.9"
+        },
+        {
+          "id": "read-trip-curves",
+          "title": "Read trip curves",
+          "type": "ocpd",
+          "nec_ref": "NEC 110.10"
+        },
+        {
+          "id": "fault-current-exercises",
+          "title": "Perform fault-current exercises",
+          "type": "ocpd",
+          "nec_ref": "NEC 110.9 / 110.24"
+        }
+      ],
+      "lab_activities": [
+        "Select fuse sizes.",
+        "Select breaker ratings.",
+        "Read trip curves.",
+        "Perform fault-current exercises."
+      ],
+      "assessments": [
+        "Device selection scenarios.",
+        "Fault-current protection analysis."
+      ]
+    },
+    {
+      "id": "release_4",
+      "stage": 4,
+      "title": "Release 4: Grounding Systems",
+      "subtitle": "Modules X-A through X-E — Electrodes, Bonding & Testing",
+      "prerequisites": [
+        "Release 3 Assessment"
+      ],
+      "learning_objectives": [
+        "Understand grounding system purpose and performance."
+      ],
+      "deliverables": [
+        "Grounding electrode & GEC/EGC sizing sheet.",
+        "Earth resistance field test log."
+      ],
+      "modules": [
+        {
+          "code": "Module X-A",
+          "title": "Functions, Operation and Characteristics",
+          "topics": [
+            {
+              "title": "1. Reasons for Grounding",
+              "nec_ref": "NEC 250.4",
+              "subtopics": [
+                "Personnel safety",
+                "Equipment protection",
+                "System stabilization"
+              ]
+            },
+            {
+              "title": "2. General Types of Faults",
+              "nec_ref": "NEC 250.4(A)(5)",
+              "subtopics": [
+                "Line-to-ground",
+                "Line-to-line",
+                "Three-phase faults"
+              ]
+            },
+            {
+              "title": "3. Grounding Electrode Systems",
+              "nec_ref": "NEC 250.50 / 250.52",
+              "subtopics": [
+                "Rod electrodes",
+                "Concrete encased electrodes",
+                "Building steel",
+                "Ground rings"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "Module X-B",
+          "title": "Sizing, Layout and Installation",
+          "topics": [
+            {
+              "title": "1. NEC Requirements and Interpretations",
+              "nec_ref": "NEC Art. 250",
+              "subtopics": [
+                "Grounding requirements",
+                "Bonding requirements"
+              ]
+            },
+            {
+              "title": "2. Size of Conductors and Electrodes",
+              "nec_ref": "NEC 250.66 / 250.122",
+              "subtopics": [
+                "Grounding electrode conductors",
+                "Equipment grounding conductors"
+              ]
+            },
+            {
+              "title": "3. Installation of Electrodes",
+              "nec_ref": "NEC 250.53",
+              "subtopics": [
+                "Rod depth & spacing",
+                "Supplemental electrode rule"
+              ]
+            },
+            {
+              "title": "4. Installation of Conductors and Connections",
+              "nec_ref": "NEC 250.64 / 250.70",
+              "subtopics": [
+                "Physical protection",
+                "Listed clamps & exothermic welds"
+              ]
+            },
+            {
+              "title": "5. Soil Conditions and Their Impact",
+              "nec_ref": "NEC 250.53(A)(2)",
+              "subtopics": [
+                "Soil resistivity",
+                "Corrosion concerns"
+              ]
+            },
+            {
+              "title": "6. Earth Resistance Testing",
+              "nec_ref": "NEC 250.53(A)(2)",
+              "subtopics": [
+                "Testing principles",
+                "Interpretation of results"
+              ]
+            },
+            {
+              "title": "7. Determining Ground-Fault Protection Requirements",
+              "nec_ref": "NEC 230.95",
+              "subtopics": [
+                "480Y/277V 1000A+ services",
+                "GFPE pickup & time delay"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "Module X-C",
+          "title": "Insulation vs Isolation vs Elevation",
+          "topics": [
+            {
+              "title": "Insulation vs Isolation vs Elevation",
+              "nec_ref": "NEC 250.4",
+              "subtopics": [
+                "Definitions",
+                "Practical applications"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "Module X-D",
+          "title": "Grounding vs Grounded vs Bonding",
+          "topics": [
+            {
+              "title": "Grounding vs Grounded vs Bonding",
+              "nec_ref": "NEC Art. 100 / 250.28",
+              "subtopics": [
+                "Key distinctions",
+                "Code applications"
+              ]
+            }
+          ]
+        },
+        {
+          "code": "Module X-E",
+          "title": "Special Circumstances",
+          "topics": [
+            {
+              "title": "Special Circumstances",
+              "nec_ref": "NEC 250.30 / 250.184",
+              "subtopics": [
+                "Systems Over 1000 Volts",
+                "Separately Derived Systems",
+                "Buildings Sharing Services"
+              ]
+            }
+          ]
+        }
+      ],
+      "labs": [
+        {
+          "id": "grounding-electrodes",
+          "title": "Install grounding electrode systems",
+          "type": "grounding",
+          "nec_ref": "NEC 250.52 / 250.53"
+        },
+        {
+          "id": "size-grounding-conductors",
+          "title": "Size grounding conductors",
+          "type": "grounding",
+          "nec_ref": "NEC 250.66 / 250.122"
+        },
+        {
+          "id": "resistance-testing",
+          "title": "Perform resistance testing",
+          "type": "grounding",
+          "nec_ref": "NEC 250.53(A)(2)"
+        },
+        {
+          "id": "bonding-requirements",
+          "title": "Determine bonding requirements",
+          "type": "grounding",
+          "nec_ref": "NEC 250.92 / 250.104"
+        }
+      ],
+      "lab_activities": [
+        "Install grounding electrode systems.",
+        "Size grounding conductors.",
+        "Perform resistance testing.",
+        "Determine bonding requirements."
+      ],
+      "assessments": [
+        "Grounding design exercises.",
+        "NEC compliance verification."
+      ]
+    },
+    {
+      "id": "capstone",
+      "stage": 5,
+      "title": "Capstone Release: Integrated Electrical System Design",
+      "subtitle": "End-to-End NEC Design & One-Line Validation",
+      "prerequisites": [
+        "Releases 1–4 Assessments"
+      ],
+      "learning_objectives": [
+        "Calculate loads.",
+        "Size conductors.",
+        "Size feeders.",
+        "Select OCPDs.",
+        "Design grounding systems.",
+        "Produce construction-ready documentation.",
+        "Apply NEC requirements throughout the design."
+      ],
+      "deliverables": [
+        "Complete load calculations.",
+        "Size feeders.",
+        "Select overcurrent protection devices.",
+        "Design grounding system.",
+        "Produce one-line diagram.",
+        "Verify NEC compliance."
+      ],
+      "modules": [
+        {
+          "code": "Capstone",
+          "title": "Integrated System Validation Workflow",
+          "topics": [
+            {
+              "title": "1. Load Calculations Verification",
+              "nec_ref": "NEC Art. 220",
+              "subtopics": ["Connected & demand VA", "Continuous 125% factors"]
+            },
+            {
+              "title": "2. Feeder Sizing & Voltage Drop",
+              "nec_ref": "NEC 215.2 / 310.16",
+              "subtopics": ["Ampacity & conduit fill", "3% feeder / 5% total VD"]
+            },
+            {
+              "title": "3. OCPD & AIC Selection",
+              "nec_ref": "NEC 110.9 / 240.4",
+              "subtopics": ["Available fault current >= 42 kAIC", "Tap rules & coordination"]
+            },
+            {
+              "title": "4. Grounding Electrode & GEC/EGC Sizing",
+              "nec_ref": "NEC 250.66 / 250.122",
+              "subtopics": ["Electrode bonding", "Conductor sizing & test <= 25 ohms"]
+            },
+            {
+              "title": "5. One-Line Diagram & NEC Compliance",
+              "nec_ref": "NEC 110.24 / 230",
+              "subtopics": ["Construction-ready schedule", "Final code audit"]
+            }
+          ]
+        }
+      ],
+      "labs": [
+        {
+          "id": "integrated-validation",
+          "title": "Integrated Project Validation",
+          "type": "capstone",
+          "nec_ref": "NEC 2023 Full Audit"
+        }
+      ],
+      "lab_activities": [
+        "Integrated Project Validation"
+      ],
+      "assessments": [
+        "Final NEC Compliance & One-Line Diagram Review"
+      ]
+    }
+  ]
+}

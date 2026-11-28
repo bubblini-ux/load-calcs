@@ -1,0 +1,24 @@
+name: nec_ci_workflow
+description: Curriculum/Competency Instruction (CI) workflow app for NEC Load Calculations, Feeders, OCPD, Grounding, and Capstone Design.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_icons: ^1.0.8
+  go_router: ^18.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/data/curriculum_seed.json
